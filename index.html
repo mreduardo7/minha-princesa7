@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ana Clara 💖</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff4f81, #ff85a2, #ffd1dc);
+      position: relative;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 2;
+      padding: 40px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      animation: aparecer 1.5s ease;
+    }
+
+    h1 {
+      font-size: 5rem;
+      color: white;
+      text-shadow: 0 0 20px rgba(255,255,255,0.8);
+      margin-bottom: 20px;
+      animation: brilho 2s infinite alternate;
+    }
+
+    p {
+      font-size: 1.5rem;
+      color: white;
+      max-width: 700px;
+      line-height: 1.7;
+      text-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.8);
+      font-size: 25px;
+      animation: subir linear infinite;
+    }
+
+    @keyframes subir {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-120px) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes brilho {
+      from {
+        text-shadow: 0 0 15px #fff, 0 0 25px #ffb6c1;
+      }
+
+      to {
+        text-shadow: 0 0 30px #fff, 0 0 60px #ff69b4;
+      }
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 15px 35px;
+      border: none;
+      border-radius: 50px;
+      background: white;
+      color: #ff4f81;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      background: #ffe4ec;
+    }
+
+    .mensagem {
+      margin-top: 25px;
+      font-size: 1.2rem;
+      color: white;
+      opacity: 0;
+      transition: 0.5s;
+    }
+
+    .mostrar {
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 3rem;
+      }
+
+      p {
+        font-size: 1.1rem;
+      }
+
+      .container {
+        margin: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>💖 Ana Clara 💖</h1>
+
+    <p>
+      Em um mundo cheio de pessoas, algumas brilham de um jeito diferente.
+      Você é como um céu cheio de estrelas em uma noite perfeita,
+      alguém capaz de transformar momentos simples em memórias inesquecíveis.
+      Seu sorriso ilumina qualquer lugar e sua presença deixa tudo mais bonito. ✨
+    </p>
+
+    <button class="btn" onclick="mostrarMensagem()">
+      Clique aqui 💌
+    </button>
+
+    <div class="mensagem" id="mensagem">
+      "Você é uma das coisas mais lindas que existem nesse universo. 💕"
+    </div>
+  </div>
+
+  <script>
+    function mostrarMensagem() {
+      document.getElementById('mensagem').classList.add('mostrar');
+    }
+
+    function criarCoracao() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(criarCoracao, 200);
+  </script>
+
+</body>
+</html>
